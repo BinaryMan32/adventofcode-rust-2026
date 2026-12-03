@@ -51,6 +51,30 @@ impl TreeMap {
             .map(|size| self.num_squares_of_size(size))
             .sum()
     }
+
+    fn num_squares_of_size_rotated(&self, size: usize) -> usize {
+        (0..(self.size() - size))
+            .map(|y| {
+                (0..(self.size() - size))
+                    .map(|x| {
+                        (0..size)
+                            .filter(|&rot| {
+                                [(rot, 0), (size, rot), (0, size - rot), (size - rot, size)]
+                                    .into_iter()
+                                    .all(|(dx, dy)| self.is_tree(x + dx, y + dy))
+                            })
+                            .count()
+                    })
+                    .sum::<usize>()
+            })
+            .sum()
+    }
+
+    fn num_squares_rotated(&self) -> usize {
+        (2..self.size())
+            .map(|size| self.num_squares_of_size_rotated(size))
+            .sum()
+    }
 }
 
 fn part1(input: Lines) -> String {
@@ -58,7 +82,7 @@ fn part1(input: Lines) -> String {
 }
 
 fn part2(input: Lines) -> String {
-    input.take(0).count().to_string()
+    TreeMap::parse(input).num_squares_rotated().to_string()
 }
 
 fn main() {
@@ -77,6 +101,6 @@ mod tests {
     fn example() {
         let input = include_str!("example.txt");
         verify!(part1, input, "5");
-        verify!(part2, input, "0");
+        verify!(part2, input, "6");
     }
 }
