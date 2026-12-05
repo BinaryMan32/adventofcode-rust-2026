@@ -1,0 +1,57 @@
+use advent_of_code::{Named, Runner, create_runner, named};
+use std::str::Lines;
+
+fn instructions_of_size(barcode: &str, size: usize) -> Option<String> {
+    barcode
+        .char_indices()
+        .try_fold(vec!['?'; size], |mut pattern, (i, c)| {
+            if c != '?' {
+                if pattern[i % size] != '?' && pattern[i % size] != c {
+                    return None;
+                }
+                pattern[i % size] = c;
+            }
+            Some(pattern)
+        })
+        .map(|v| v.into_iter().collect())
+}
+
+fn min_instructions(barcode: &str) -> String {
+    (1..=barcode.len())
+        .filter_map(|size| instructions_of_size(barcode, size))
+        .next()
+        .unwrap_or(barcode.to_string())
+}
+
+fn part1(input: Lines) -> String {
+    input
+        .map(|barcode| min_instructions(barcode).len())
+        .sum::<usize>()
+        .to_string()
+}
+
+fn part2(input: Lines) -> String {
+    input.take(0).count().to_string()
+}
+
+fn main() {
+    let input = include_str!("input.txt");
+    let runner: &Runner = create_runner!();
+    runner.run(named!(part1), input);
+    runner.run(named!(part2), input);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn example_part1() {
+        assert_eq!(min_instructions("rgbrgbrgbr"), "rgb");
+        assert_eq!(min_instructions("?rv"), "vr");
+        assert_eq!(min_instructions("o??v???y"), "o?yv?");
+        assert_eq!(min_instructions("??bg?v??"), "?vbg");
+        assert_eq!(min_instructions("??b?????"), "b");
+        assert_eq!(min_instructions("???"), "?");
+    }
+}
