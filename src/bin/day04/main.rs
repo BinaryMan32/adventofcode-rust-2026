@@ -31,7 +31,9 @@ fn part1(input: Lines) -> String {
 }
 
 fn part2(input: Lines) -> String {
-    input.take(0).count().to_string()
+    min_instructions(&input.collect::<Vec<_>>().join(""))
+        .len()
+        .to_string()
 }
 
 fn main() {
@@ -53,5 +55,15 @@ mod tests {
         assert_eq!(min_instructions("??bg?v??"), "?vbg");
         assert_eq!(min_instructions("??b?????"), "b");
         assert_eq!(min_instructions("???"), "?");
+    }
+
+    #[test]
+    fn example_part2() {
+        assert_eq!(
+            min_instructions(
+                "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+            ),
+            "rrovbrgog?yy?vro"
+        );
     }
 }
