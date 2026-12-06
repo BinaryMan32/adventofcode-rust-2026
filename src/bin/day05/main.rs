@@ -1,7 +1,7 @@
 use advent_of_code::{Named, Runner, create_runner, named};
 use lazy_regex::{regex_captures, regex_switch};
 use std::{
-    collections::{HashMap, VecDeque},
+    collections::{HashMap, HashSet, VecDeque},
     str::{FromStr, Lines},
 };
 
@@ -95,8 +95,19 @@ fn part1(mut input: Lines) -> String {
     visited.keys().sum::<u32>().to_string()
 }
 
-fn part2(input: Lines) -> String {
-    input.take(0).count().to_string()
+fn part2(mut input: Lines) -> String {
+    let buttons = Button::parse_line(input.next().expect("first line"));
+    let mut traverse = VecDeque::from([0]);
+    let mut visited = HashSet::new();
+    while let Some(display) = traverse.pop_front() {
+        for button in &buttons {
+            let new_display = button.apply(display);
+            if new_display < 10000 && visited.insert(new_display) {
+                traverse.push_back(new_display);
+            }
+        }
+    }
+    visited.into_iter().sum::<u32>().to_string()
 }
 
 fn main() {
@@ -127,6 +138,6 @@ mod tests {
     fn example() {
         let input = include_str!("example.txt");
         verify!(part1, input, "4268");
-        verify!(part2, input, "0");
+        verify!(part2, input, "35332647");
     }
 }
