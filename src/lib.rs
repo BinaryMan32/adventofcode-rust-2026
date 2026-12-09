@@ -51,6 +51,27 @@ macro_rules! create_runner {
     };
 }
 
+/// Reads the file at `path`, panicking with the path in the message if it can't be read.
+#[track_caller]
+pub fn read_input_file(path: &std::path::Path) -> String {
+    match std::fs::read_to_string(path) {
+        Ok(s) => s,
+        Err(e) => panic!("failed to read {}: {e}", path.display()),
+    }
+}
+
+/// Reads `input.txt` from the same directory as the calling source file, at runtime.
+#[macro_export]
+macro_rules! read_input {
+    () => {
+        $crate::read_input_file(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join(file!())
+                .with_file_name("input.txt"),
+        )
+    };
+}
+
 #[macro_export]
 macro_rules! verify {
     ( $op:ident, $input:ident, $expected:expr ) => {{

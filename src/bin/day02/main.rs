@@ -1,4 +1,4 @@
-use advent_of_code::{Named, Runner, create_runner, named};
+use advent_of_code::{Named, Runner, create_runner, named, read_input};
 use itertools::Itertools;
 use std::{iter::once, str::Lines};
 
@@ -52,7 +52,7 @@ fn part2(input: Lines) -> String {
 }
 
 fn main() {
-    let input = include_str!("input.txt");
+    let input = &read_input!();
     let runner: &Runner = create_runner!();
     runner.run(named!(part1), input);
     runner.run(named!(part2), input);
