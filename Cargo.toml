@@ -9,6 +9,7 @@ edition = "2024"
 glam = "0.34.3"
 itertools = "0.15.0"
 lazy-regex = "3.6.2"
+nom = "8.0.0"
 num = "0.4.3"
 phf = { version = "0.14.0", features = ["macros"] }
 
