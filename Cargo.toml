@@ -6,6 +6,7 @@ edition = "2024"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+faer = "0.24.4"
 glam = "0.34.3"
 itertools = "0.15.0"
 lazy-regex = "3.6.2"
