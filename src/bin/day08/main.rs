@@ -58,7 +58,7 @@ struct Step {
 
 impl Step {
     fn new(seed_length: usize, number: usize) -> Self {
-        let start = seed_length + (number - 1) * (number) / 2;
+        let start = seed_length + number * number.saturating_sub(1) / 2;
         let output_range = start..(start + number);
         Self {
             number,
@@ -79,7 +79,7 @@ impl Step {
         let discriminant = b * b - 4.0 * a * c;
         if discriminant >= 0.0 {
             // ignore the second solution at -sqrt since it will never be positive
-            let number = (-b + discriminant.sqrt() / (2.0 * a)).floor() as usize;
+            let number = ((-b + discriminant.sqrt()) / (2.0 * a)).floor() as usize;
             Some(Self::new(seed_length, number))
         } else {
             None
